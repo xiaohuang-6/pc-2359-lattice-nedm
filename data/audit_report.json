@@ -1,0 +1,253 @@
+{
+  "audit": "dynamic_primary_source_audit_PC2359",
+  "checked_by_calculation": [
+    {
+      "claim": "Dragos et al. (2021) coarsest A1 lattice spacing [fm]",
+      "computed_value": "0.109500000000",
+      "flagged": true,
+      "id": "AUD-01",
+      "note": "Printed as 0.1995 fm in 2411.15198v1 Table 1; Liu's own main text and 1902.03254 Table 2 give 0.1095(25) fm (digit transposition).",
+      "printed_value": "0.199500000000",
+      "relative_diff": "0.45112782",
+      "source": "arXiv:2411.15198v1 Table 1 (p. 7 PNG) vs arXiv:1902.03254 Table 2",
+      "tolerance_rel": "0.01"
+    },
+    {
+      "claim": "Liang et al. (2023) RBC/UKQCD 24I lattice spacing [fm]",
+      "computed_value": "0.110500000000",
+      "flagged": true,
+      "id": "AUD-02",
+      "note": "Printed as 0.0114 fm in 2411.15198v1 Table 1 (decimal shift by ~10x; 2301.04331 gives 0.1105(3) fm, 2607.10606 Table I gives 0.1105(3) fm; ~0.114 fm is RBC/UKQCD 48I/24I rounded).",
+      "printed_value": "0.0114000000000",
+      "relative_diff": "8.6929825",
+      "source": "arXiv:2411.15198v1 Table 1 (p. 7 PNG) vs arXiv:2301.04331 Sec. Numerical setups",
+      "tolerance_rel": "0.01"
+    },
+    {
+      "claim": "Bhattacharya et al. (2021) d_n/theta_bar central value [e fm]",
+      "computed_value": "-0.00300000000000",
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "2411.15198v1 quotes Eq. (31) without N-pi excited state (-0.003(7)(20)); 2607.10606v1 Table IV quotes Eq. (33) with N-pi (-28(18)(54) x 10^-3) without labeling it 'with N-pi' (9.33x ratio, though both overlap zero within large errors).",
+      "printed_value": "-0.0280000000000",
+      "relative_diff": "0.89285714",
+      "source": "arXiv:2411.15198v1 Table 1 vs arXiv:2607.10606v1 Table IV (p. 36 PNG) vs arXiv:2101.07230 Eqs. (31),(33)",
+      "tolerance_rel": "0.05"
+    },
+    {
+      "claim": "Minimum background electric-field quantum E_0 [GeV^2]",
+      "computed_value": "0.0391008634870",
+      "flagged": false,
+      "id": "AUD-04",
+      "note": "Exact 6 pi / (24 * 64) * 1.785^2 = 0.03910 GeV^2 vs printed ~0.039 GeV^2.",
+      "printed_value": "0.0390000000000",
+      "relative_diff": "0.0025862433",
+      "source": "arXiv:2607.10606v1 Eq. (42) & App. D",
+      "tolerance_rel": "0.02"
+    },
+    {
+      "claim": "|<N*|D_z|N>| polarizability estimate [fm]",
+      "computed_value": "0.456441083533",
+      "flagged": false,
+      "id": "AUD-05",
+      "note": "Uses alpha_E = 1.2e-3 fm^3, dm_N = 0.5 GeV, e = sqrt(4 pi alpha_EM).",
+      "printed_value": "0.460000000000",
+      "relative_diff": "0.0077367749",
+      "source": "arXiv:2607.10606v1 App. D Eq. (D1)",
+      "tolerance_rel": "0.02"
+    },
+    {
+      "claim": "|<N*|E_0 D_z|N>| at |n_z|=1 [GeV]",
+      "computed_value": "0.0904450088931",
+      "flagged": false,
+      "id": "AUD-06",
+      "note": "Exact using 0.03910 GeV^2 * 0.456 fm / 0.197327 GeV fm = 0.0904 GeV (rounded 0.039 * 0.46 / 0.1973 = 0.0909 GeV vs printed 0.089 GeV; 1.6% rounding difference).",
+      "printed_value": "0.0890000000000",
+      "relative_diff": "0.016236055",
+      "source": "arXiv:2607.10606v1 App. D Eq. (D3)",
+      "tolerance_rel": "0.02"
+    },
+    {
+      "claim": "d_n(m_pi^+- = 139.57 MeV) [e fm] at |n_z|=1",
+      "computed_value": "-0.00501591167067",
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Exact WLS matches -0.00502(39) e fm vs printed -0.0050(4).",
+      "printed_value": "-0.00500000000000",
+      "relative_diff": "0.0031823341",
+      "source": "arXiv:2607.10606v1 Table III -> Eq. (79)",
+      "tolerance_rel": "0.01"
+    },
+    {
+      "claim": "d_n(m_pi^0 = 134.98 MeV) vs printed -0.0050 e fm",
+      "computed_value": "-0.00478762160525",
+      "flagged": true,
+      "id": "AUD-08",
+      "note": "Using neutral pion mass 134.98 MeV gives -0.00479 e fm (4.2% smaller magnitude than -0.0050); Eq. (79) evidently evaluates at charged pion mass ~139.6 MeV without stating which mass.",
+      "printed_value": "-0.00500000000000",
+      "relative_diff": "0.042475679",
+      "source": "arXiv:2607.10606v1 Table III -> Eq. (79) m_pi^0 vs m_pi^+-",
+      "tolerance_rel": "0.02"
+    },
+    {
+      "claim": "Total sys err sqrt(0.0004^2 + |(-0.0050)-(-0.0043)|^2) [e fm]",
+      "computed_value": "0.000806225774830",
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Exact 0.000806 e fm rounds to printed 0.0008 e fm.",
+      "printed_value": "0.000800000000000",
+      "relative_diff": "0.0077822185",
+      "source": "arXiv:2607.10606v1 Eq. (80)",
+      "tolerance_rel": "0.01"
+    },
+    {
+      "claim": "Prefactor ratio (1/16pi^2) / (1/32pi^2) in Tr[G G~] topological density",
+      "computed_value": "2.00000000000",
+      "flagged": true,
+      "id": "AUD-10",
+      "note": "Eq. (47) prints g^2/(32 pi^2) Tr[G G~] whereas Eq. (51) prints 1/(16 pi^2) Tr[G G~] (factor of 2 convention slip; standard SU(3) fundamental trace Tr(T^a T^b) = delta^{ab}/2 gives g^2/(16 pi^2) Tr[G G~] with G absorbed).",
+      "printed_value": "1.00000000000",
+      "relative_diff": "1.0000000",
+      "source": "arXiv:2607.10606v1 Eq. (47) vs Eq. (51) & arXiv:2609.00620 Table 3.1",
+      "tolerance_rel": "0.01"
+    },
+    {
+      "claim": "1.64485 * sqrt(1.1^2 + 0.2^2)e-26 vs printed 1.8e-26 e cm (90% CL)",
+      "computed_value": "1.83900226145e-26",
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Gaussian two-sided 90% CL (P(|d_n| < limit)=0.90, z=1.64485) gives 1.839e-26 e cm (+2.17% above printed 1.8e-26 e cm from the published Feldman-Cousins / bounded-parameter analysis).",
+      "printed_value": "1.80000000000e-26",
+      "relative_diff": "0.021667923",
+      "source": "arXiv:2001.11966 (Abel et al. 2020, PRL 124, 081803)",
+      "tolerance_rel": "0.01"
+    },
+    {
+      "claim": "RBC/UKQCD 24I-010 sea pion mass label [MeV]",
+      "computed_value": "432.000000000",
+      "flagged": true,
+      "id": "AUD-12",
+      "note": "Same gauge ensemble 24I-010 (m_l/m_s = 0.01/0.04, a = 0.1105(3) fm) is labeled 420 MeV (N_cfg=1100) in 2607.10606v1 and 432 MeV (N_cfg=508) in 2301.04331; 24I-020 is 576 vs 560 MeV (2.86%).",
+      "printed_value": "420.000000000",
+      "relative_diff": "0.028571429",
+      "source": "arXiv:2607.10606v1 Table I vs arXiv:2301.04331 Table I",
+      "tolerance_rel": "0.01"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "arxiv": "2411.15198",
+      "authors": "K.-F. Liu (2025)",
+      "locator": "Annu. Rev. Nucl. Part. Sci. 75, 377-397; Table 1 (p. 7 PNG inspected), Eqs. (1)-(28)",
+      "role": "card_source_1"
+    },
+    {
+      "arxiv": "2607.10606",
+      "authors": "T. Blum et al. (2026)",
+      "locator": "Table I (p. 11 PNG), Table III (p. 31 PNG), Fig. 25 (p. 35 PNG), Table IV (p. 36 PNG), Eqs. (1)-(80), App. C-D",
+      "role": "card_source_2"
+    },
+    {
+      "arxiv": "2609.00620",
+      "authors": "W.-Y. Ai (2026)",
+      "locator": "Prog. Part. Nucl. Phys.; Table 3.1, Sec. 5.1-5.2, Eqs. (5.6)-(5.22), Table 5.1 (p. 28 PNG)",
+      "role": "card_source_3"
+    },
+    {
+      "arxiv": "2608.22587",
+      "authors": "T. Blum et al. (2026)",
+      "locator": "Short letter companion to 2607.10606; Table I-II, Eqs. (1)-(18)",
+      "role": "companion_letter"
+    },
+    {
+      "arxiv": "2607.01443",
+      "authors": "J. de Vries (2026)",
+      "locator": "The theory of electric dipole moments: the view from below; Eq. (29) g0bar",
+      "role": "review_2026"
+    },
+    {
+      "arxiv": "2604.28035",
+      "authors": "C. Bonanno, C. Bonati, M. D'Elia (2026)",
+      "locator": "Topological Susceptibility and QCD at Finite Theta Angle; Eq. (53) chi_t, b2, b4 & Sec. 4.4 freezing",
+      "role": "review_2026"
+    },
+    {
+      "arxiv": "2301.04331",
+      "authors": "J. Liang et al., chiQCD (2023)",
+      "locator": "PRD 108, 094512; Table I (p. 2 PNG), Eqs. (2)-(8), Fig. 4 (p. 4 PNG), Sec. III.1 Eq. (71)",
+      "role": "lattice_FF"
+    },
+    {
+      "arxiv": "2101.07230",
+      "authors": "T. Bhattacharya et al., PNDME (2021)",
+      "locator": "PRD 103, 114507; Table I, Eqs. (29)-(34), Fig. 13-15 (pp. 12-13 PNG)",
+      "role": "lattice_FF"
+    },
+    {
+      "arxiv": "1902.03254",
+      "authors": "J. Dragos et al. (2021)",
+      "locator": "PRC 103, 015202; Tables 1-2, 5-6, 9, Eq. (42)",
+      "role": "lattice_FF_GF"
+    },
+    {
+      "arxiv": "2011.01084",
+      "authors": "C. Alexandrou et al., ETMC (2021)",
+      "locator": "PRD 103, 054501; Eqs. (11)-(14), (44)-(45)",
+      "role": "lattice_FF_phys"
+    },
+    {
+      "arxiv": "1701.07792",
+      "authors": "M. Abramczyk et al. (2017)",
+      "locator": "PRD 96, 014501; Eqs. (23)-(27)",
+      "role": "mixing_correction"
+    },
+    {
+      "arxiv": "1512.00566",
+      "authors": "E. Shintani et al. (2016)",
+      "locator": "PRD 93, 094503; RBC/UKQCD 24I setup & chi_Q",
+      "role": "lattice_DWF"
+    },
+    {
+      "arxiv": "1210.5887",
+      "authors": "F.-K. Guo & U.-G. Meissner (2012)",
+      "locator": "JHEP 12 (2012) 097; Eqs. (3.10), (4.3)-(4.6), App. D-E",
+      "role": "ChPT_FV"
+    },
+    {
+      "arxiv": "2001.11966",
+      "authors": "C. Abel et al., nEDM (2020)",
+      "locator": "PRL 124, 081803; d_n = (0.0 +/- 1.1 +/- 0.2)e-26 e cm, |d_n| < 1.8e-26 e cm (90% CL)",
+      "role": "experiment"
+    },
+    {
+      "arxiv": "2311.06106",
+      "authors": "F. He et al. (2024)",
+      "locator": "PoS LATTICE2023, 336; preliminary DWF background-field results",
+      "role": "lattice_BF_proceeding"
+    },
+    {
+      "arxiv": "2004.10449",
+      "authors": "T. Izubuchi, H. Ohki, S. Syritsyn (2020)",
+      "locator": "PoS LATTICE2019, 290; Weinberg & theta EDM",
+      "role": "lattice_proceeding"
+    },
+    {
+      "arxiv": "1901.05455",
+      "authors": "S. Syritsyn, T. Izubuchi, H. Ohki (2019)",
+      "locator": "PoS Confinement2018, 194; qCEDM & theta",
+      "role": "lattice_proceeding"
+    }
+  ],
+  "n_checked_by_calculation": 12,
+  "n_flagged": 7,
+  "n_unflagged": 5,
+  "png_visually_inspected": [
+    "2411.15198 p.7 (Table 1 & Fig. 1)",
+    "2607.10606 p.11 (Table I & Eq. 42), p.31 (Table III), p.35 (Fig. 24-25), p.36 (Table IV)",
+    "2609.00620 p.28 (Eq. 5.18 & Fig. 5.1)",
+    "2301.04331 p.2 (Table I & Eq. 2), p.4 (Fig. 3-4)",
+    "2101.07230 p.12 (Fig. 13), p.13 (Fig. 14-15 & Eq. 30)"
+  ],
+  "status": "PASS",
+  "total_inspected_pdfs": 17
+}

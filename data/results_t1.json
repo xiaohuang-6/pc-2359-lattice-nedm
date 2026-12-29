@@ -1,0 +1,41 @@
+{
+  "alpha_test_so2": {
+    "F2": "-1.91304273",
+    "F2_tilde": "-1.840921451465137125484",
+    "F3": "0.0028",
+    "F3_tilde": "0.5203350231738640854786",
+    "alpha_rad": "0.137"
+  },
+  "arb_80dps": {
+    "dn_leak_at_Q2_0p2_da1_0p01_efm": "-9.826312745580585577257e-5",
+    "dn_leak_at_Q2_0p4_da1_0p01_efm": "-0.0001865278005717536862144",
+    "dn_lin_extrap_curvature_leak_da1_0p01_efm": "-9.998454339858025330774e-6",
+    "dn_slope_leak_per_da1_efm_per_gev2": "-0.05191432878688610130425",
+    "dp_per_da1_fm": "0.1051544551362326011964",
+    "dp_shift_da1_0p01_efm": "0.001051544551362326011964",
+    "dp_shift_da1_0p01_frac_of_chiqcd": "0.2767222503585068452536",
+    "dp_vertex_2a5_per_F2_fm": "0.2103089102724652023928",
+    "so2_norm_err_bound": "0e-79",
+    "spurious_dn_if_2a5F2_omitted_a5_0p01_efm": "-0.004017761158963778293734"
+  },
+  "convention_dictionary": {
+    "F3_relation": "F3 = F3_tilde + 2 * alpha_5 * F2_tilde + O(alpha_5^2) = F3_tilde + 2 * alpha_1 * F2_tilde + O(alpha_1^2); external-spinor subtraction in R_3^{Q,EM1} subtracts alpha_1 * G_E(Q^2) (coefficient 1, not 2).",
+    "alpha_relation": "alpha_1 (Liang 2023, arXiv:2301.04331 Eq. 2: Tr[g5 M^(2)Q] / (2 Tr[Gamma_e M^(2)])) == alpha_5 (Abramczyk 2017, arXiv:1701.07792 Eq. 25; Liu 2025, arXiv:2411.15198 Eq. 12; Blum 2026, arXiv:2607.10606 Eq. 3), proved by exact 4x4 Euclidean Dirac trace."
+  },
+  "status": "PASS",
+  "symbolic_checks": {
+    "anapole_and_dirac_invariance_exact": true,
+    "bf_TpSz_has_a5_kappa_contamination": true,
+    "bf_both_projectors_share_dn_slope_minus_2i": true,
+    "bf_g4Sz_cancels_a5_kappa_identically": true,
+    "clifford_algebra_4x4_exact": true,
+    "ge_trace_identity_exact": true,
+    "linear_theta_dictionary_verified": true,
+    "qem1_coeff_f3p_in_eff": 1,
+    "qem1_s_mix_sign": -1,
+    "qem1_trace_structure_verified": true,
+    "so2_norm_invariance_exact": true,
+    "so2_rotation_det_eq_1": true
+  },
+  "theorem": "T1_parity_mixing_and_leakage"
+}

@@ -1,0 +1,359 @@
+{
+  "benchmark_analytic_row": {
+    "gls_bias": "0.03386349146944334",
+    "gls_rmse": "0.1246181776800676",
+    "ols_bias": "0.02944949510519846",
+    "ols_rmse": "0.1591065105427339",
+    "params": {
+      "a": "0.05",
+      "b": "-0.015",
+      "gap": "0.22",
+      "h": "0.25",
+      "off": "0.0025",
+      "scale": "0.15",
+      "sigma": "0.006",
+      "x": "1.0"
+    },
+    "plateau_bias": "0.05309180970817471",
+    "plateau_rmse": "0.1769790308072359"
+  },
+  "gls_vs_ols_table": [
+    {
+      "c_gls": [
+        "-4.16809517882",
+        "2.36071100626",
+        "1.92255664336",
+        "0.884827529194"
+      ],
+      "c_ols": [
+        "-2.19814470819",
+        "-0.428566370270",
+        "1.12840311001",
+        "2.49830796845"
+      ],
+      "gls_over_plat_var_ratio": "3.9807165022620",
+      "h_assumed": "0.064",
+      "ols_over_gls_var_ratio": "1.7003093024721",
+      "ols_over_plat_var_ratio": "6.7684492993003",
+      "var_gls_unit_sigma": "70.913571221886",
+      "var_ols_unit_sigma": "120.57500482009",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-2.62887891758",
+        "1.77228205229",
+        "1.30801756941",
+        "0.548579295881"
+      ],
+      "c_ols": [
+        "-1.35678779704",
+        "-0.145895614504",
+        "0.845499054001",
+        "1.65718435754"
+      ],
+      "gls_over_plat_var_ratio": "1.8743379719009",
+      "h_assumed": "0.10",
+      "ols_over_gls_var_ratio": "1.6919385494635",
+      "ols_over_plat_var_ratio": "3.1712646693823",
+      "var_gls_unit_sigma": "33.389968662362",
+      "var_ols_unit_sigma": "56.493775145229",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-1.71576894623",
+        "1.43020545824",
+        "0.939072817907",
+        "0.346490670079"
+      ],
+      "c_ols": [
+        "-0.860011953521",
+        "0.0226227036143",
+        "0.676494539826",
+        "1.16089471008"
+      ],
+      "gls_over_plat_var_ratio": "1.0017673909629",
+      "h_assumed": "0.15",
+      "ols_over_gls_var_ratio": "1.6882579880348",
+      "ols_over_plat_var_ratio": "1.6912417999459",
+      "var_gls_unit_sigma": "17.845757965041",
+      "var_ols_unit_sigma": "30.128243437016",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-1.25749993692",
+        "1.26350855357",
+        "0.750400376123",
+        "0.243591007230"
+      ],
+      "c_ols": [
+        "-0.613117305413",
+        "0.107653367874",
+        "0.590800398773",
+        "0.914663538767"
+      ],
+      "gls_over_plat_var_ratio": "0.67014939383444",
+      "h_assumed": "0.20",
+      "ols_over_gls_var_ratio": "1.6915542703627",
+      "ols_over_plat_var_ratio": "1.1335940689216",
+      "var_gls_unit_sigma": "11.938224372918",
+      "var_ols_unit_sigma": "20.194154418558",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-0.980740266275",
+        "1.16590737925",
+        "0.633978290942",
+        "0.180854596081"
+      ],
+      "c_ols": [
+        "-0.466103047961",
+        "0.159186022896",
+        "0.538443015554",
+        "0.768474009511"
+      ],
+      "gls_over_plat_var_ratio": "0.50461482517361",
+      "h_assumed": "0.25",
+      "ols_over_gls_var_ratio": "1.6997626964329",
+      "ols_over_plat_var_ratio": "0.85772545589712",
+      "var_gls_unit_sigma": "8.9893463461249",
+      "var_ols_unit_sigma": "15.279755584459",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-0.660323761209",
+        "1.05732219618",
+        "0.494855922672",
+        "0.108145642356"
+      ],
+      "c_ols": [
+        "-0.300295904330",
+        "0.218879635410",
+        "0.476694578533",
+        "0.604721690386"
+      ],
+      "gls_over_plat_var_ratio": "0.34617618613494",
+      "h_assumed": "0.35",
+      "ols_over_gls_var_ratio": "1.7248990969975",
+      "ols_over_plat_var_ratio": "0.59711899086621",
+      "var_gls_unit_sigma": "6.1668771480841",
+      "var_ols_unit_sigma": "10.637240824025",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-0.524384019805",
+        "1.01296353384",
+        "0.433636262187",
+        "0.0777842237755"
+      ],
+      "c_ols": [
+        "-0.232541257124",
+        "0.244066822441",
+        "0.449823545941",
+        "0.538650888742"
+      ],
+      "gls_over_plat_var_ratio": "0.28994361469817",
+      "h_assumed": "0.42",
+      "ols_over_gls_var_ratio": "1.7458334253415",
+      "ols_over_plat_var_ratio": "0.50619325400439",
+      "var_gls_unit_sigma": "5.1651347589173",
+      "var_ols_unit_sigma": "9.0174649085110",
+      "var_plat_unit_sigma": "17.814273179612"
+    },
+    {
+      "c_gls": [
+        "-0.409496204763",
+        "0.976168828582",
+        "0.380496937443",
+        "0.0528304387385"
+      ],
+      "c_ols": [
+        "-0.177171747629",
+        "0.265139948700",
+        "0.426560782430",
+        "0.485471016499"
+      ],
+      "gls_over_plat_var_ratio": "0.24762858021387",
+      "h_assumed": "0.504",
+      "ols_over_gls_var_ratio": "1.7717667301907",
+      "ols_over_plat_var_ratio": "0.43874007986731",
+      "var_gls_unit_sigma": "4.4113231750095",
+      "var_ols_unit_sigma": "7.8158356376011",
+      "var_plat_unit_sigma": "17.814273179612"
+    }
+  ],
+  "hpc_pivot_audit": {
+    "limitations_of_synthetic_pivot": [
+      "No QCD gauge ensembles, lattice renormalization, chiral extrapolation, or finite-volume physics.",
+      "Fixed noise correlation rho = 0.36 and fixed variance growth exp(0.24*(l-4)) across l = 4, 6, 8, 10.",
+      "Unweighted OLS estimator ignores both heteroscedasticity and off-diagonal correlation; GLS strictly reduces variance on every row (see gls_var_reduction_min > 1).",
+      "Fixed synthetic cubic nuisance off = 0.5 * x * scale^3 + N(0, 0.002^2) is not derived from the non-Hermitian polarizability gap of Theorem 2.",
+      "Exact per-row random nuisance draws (a, b) are not stored in results_0..3.json, so only exact variance (independent of a, b) and distribution-level offset residuals can be audited per row."
+    ],
+    "pseudoexperiments_per_row": 32768,
+    "solve_cpp_sha256": "4200b905eb1459839dfaa92bf04973b673102c8443c4fc1bb9eb138093ced71d",
+    "tasks": [
+      {
+        "cubic_nuisance_resid_mean": "-0.0000168",
+        "cubic_nuisance_resid_std": "0.0020017",
+        "expected_chi2_var_rel_se": "0.007813",
+        "gls_beats_ols_count": 8192,
+        "gls_var_reduction_max": "1.770039",
+        "gls_var_reduction_median": "1.699405",
+        "gls_var_reduction_min": "1.688255",
+        "n_rows": 8192,
+        "offset_over_scale_median": "0.024806",
+        "offset_over_scale_p99": "0.122277",
+        "ols_beats_plateau_frac": "0.692383",
+        "ols_bias_median_abs": "0.027052",
+        "ols_rmse_median": "0.088054",
+        "ols_var_ratio_mean": "1.000033",
+        "ols_var_ratio_std": "0.007842",
+        "ols_var_z_mean": "0.00418",
+        "ols_var_z_std": "1.00371",
+        "plateau_bias_median_abs": "0.036201",
+        "plateau_rmse_median": "0.100989",
+        "plateau_var_ratio_mean": "1.000061",
+        "plateau_var_ratio_std": "0.007867",
+        "plateau_var_z_mean": "0.00780",
+        "plateau_var_z_std": "1.00690",
+        "results_sha256": "e94fbc3f733525fbd7f59303fd015eeae0c6a4bfd32376652010722f5b749699",
+        "sigma": "0.003",
+        "task": 0
+      },
+      {
+        "cubic_nuisance_resid_mean": "0.0000034",
+        "cubic_nuisance_resid_std": "0.0020119",
+        "expected_chi2_var_rel_se": "0.007813",
+        "gls_beats_ols_count": 8192,
+        "gls_var_reduction_max": "1.771058",
+        "gls_var_reduction_median": "1.698935",
+        "gls_var_reduction_min": "1.688255",
+        "n_rows": 8192,
+        "offset_over_scale_median": "0.024891",
+        "offset_over_scale_p99": "0.121408",
+        "ols_beats_plateau_frac": "0.640259",
+        "ols_bias_median_abs": "0.027059",
+        "ols_rmse_median": "0.163789",
+        "ols_var_ratio_mean": "0.999954",
+        "ols_var_ratio_std": "0.007862",
+        "ols_var_z_mean": "-0.00589",
+        "ols_var_z_std": "1.00634",
+        "plateau_bias_median_abs": "0.035918",
+        "plateau_rmse_median": "0.169155",
+        "plateau_var_ratio_mean": "0.999985",
+        "plateau_var_ratio_std": "0.007857",
+        "plateau_var_z_mean": "-0.00190",
+        "plateau_var_z_std": "1.00562",
+        "results_sha256": "f11a7df3fb14058f5422a44b1707eacdb0de7d0204116990b1905e0452256e04",
+        "sigma": "0.006",
+        "task": 1
+      },
+      {
+        "cubic_nuisance_resid_mean": "0.0000331",
+        "cubic_nuisance_resid_std": "0.0020062",
+        "expected_chi2_var_rel_se": "0.007813",
+        "gls_beats_ols_count": 8192,
+        "gls_var_reduction_max": "1.770348",
+        "gls_var_reduction_median": "1.698865",
+        "gls_var_reduction_min": "1.688255",
+        "n_rows": 8192,
+        "offset_over_scale_median": "0.024787",
+        "offset_over_scale_p99": "0.119667",
+        "ols_beats_plateau_frac": "0.596069",
+        "ols_bias_median_abs": "0.026816",
+        "ols_rmse_median": "0.326318",
+        "ols_var_ratio_mean": "1.000157",
+        "ols_var_ratio_std": "0.007762",
+        "ols_var_z_mean": "0.02011",
+        "ols_var_z_std": "0.99351",
+        "plateau_bias_median_abs": "0.035644",
+        "plateau_rmse_median": "0.320698",
+        "plateau_var_ratio_mean": "1.000111",
+        "plateau_var_ratio_std": "0.007791",
+        "plateau_var_z_mean": "0.01415",
+        "plateau_var_z_std": "0.99717",
+        "results_sha256": "3e8d63b90b6a78df8ec6074b3aa180ab4db607fe5a3846f0d4f8379a13265018",
+        "sigma": "0.012",
+        "task": 2
+      },
+      {
+        "cubic_nuisance_resid_mean": "-0.0000290",
+        "cubic_nuisance_resid_std": "0.0019624",
+        "expected_chi2_var_rel_se": "0.007813",
+        "gls_beats_ols_count": 8192,
+        "gls_var_reduction_max": "1.771266",
+        "gls_var_reduction_median": "1.698919",
+        "gls_var_reduction_min": "1.688255",
+        "n_rows": 8192,
+        "offset_over_scale_median": "0.024425",
+        "offset_over_scale_p99": "0.117972",
+        "ols_beats_plateau_frac": "0.574097",
+        "ols_bias_median_abs": "0.027029",
+        "ols_rmse_median": "0.654719",
+        "ols_var_ratio_mean": "1.000026",
+        "ols_var_ratio_std": "0.007895",
+        "ols_var_z_mean": "0.00338",
+        "ols_var_z_std": "1.01049",
+        "plateau_bias_median_abs": "0.036236",
+        "plateau_rmse_median": "0.615856",
+        "plateau_var_ratio_mean": "0.999984",
+        "plateau_var_ratio_std": "0.007856",
+        "plateau_var_z_mean": "-0.00204",
+        "plateau_var_z_std": "1.00561",
+        "results_sha256": "bee0ed4a18f83ccc49bfdca94211728923f10cf6b722b6138d0bcb1b3f2eefef",
+        "sigma": "0.024",
+        "task": 3
+      }
+    ],
+    "total_pseudoexperiments": 1073741824,
+    "total_rows_audited": 32768
+  },
+  "nextgen_precision_budget": [
+    {
+      "abs_dn_efm": "0.001480000000",
+      "benchmark": "Liang2023",
+      "current_rel_err": "0.2298290723",
+      "current_tot_err_efm": "0.0003401470270",
+      "error_reduction_for_10pct": "2.298290723",
+      "error_reduction_for_5pct": "4.596581446",
+      "theta_bar_90cl_at_1p8e_26_ecm": "1.216216216e-10",
+      "theta_bar_90cl_at_3e_28_ecm": "2.027027027e-12"
+    },
+    {
+      "abs_dn_efm": "0.005000000000",
+      "benchmark": "Blum2026",
+      "current_rel_err": "0.1788854382",
+      "current_tot_err_efm": "0.0008944271910",
+      "error_reduction_for_10pct": "1.788854382",
+      "error_reduction_for_5pct": "3.577708764",
+      "theta_bar_90cl_at_1p8e_26_ecm": "3.600000000e-11",
+      "theta_bar_90cl_at_3e_28_ecm": "6.000000000e-13"
+    },
+    {
+      "abs_dn_efm": "0.001520000000",
+      "benchmark": "Dragos2021",
+      "current_rel_err": "0.4671052632",
+      "current_tot_err_efm": "0.0007100000000",
+      "error_reduction_for_10pct": "4.671052632",
+      "error_reduction_for_5pct": "9.342105263",
+      "theta_bar_90cl_at_1p8e_26_ecm": "1.184210526e-10",
+      "theta_bar_90cl_at_3e_28_ecm": "1.973684211e-12"
+    }
+  ],
+  "status": "PASS",
+  "symbolic_checks": {
+    "gls_strictly_dominates_ols_all_tested_h": true,
+    "min_ols_over_gls_var_ratio": "1.68825798803",
+    "noise_corr_eq_9_over_25_exact": true,
+    "noise_variance_eq_1_exact": true,
+    "ols_orthogonality_exact": true,
+    "ols_unbiased_single_exp_exact": true
+  },
+  "theorem": "T5_pivot_audit_and_gls_design"
+}

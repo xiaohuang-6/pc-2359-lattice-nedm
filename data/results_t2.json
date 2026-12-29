@@ -1,0 +1,215 @@
+{
+  "box_24I_arb_80dps": {
+    "D01_fm_from_alphaE_1p2e_3": "0.45644108353341",
+    "E0_gev2": "0.039100863487047",
+    "E0_lat": "0.012271846303085",
+    "E2_gev2": "0.078201726974095",
+    "L_fm": "2.652000000",
+    "T_fm": "7.072000000",
+    "aE_nz1_gev": "0.090445008893066",
+    "aE_nz2_gev": "0.18089001778613",
+    "delta_kappa_est_bias": "8.16793547705",
+    "delta_kappa_over_abs_kappa_n": "4.26960430573",
+    "ep_frac_nz1_N1535": "0.303794949135",
+    "ep_frac_nz1_dm0p5": "0.361780035572",
+    "ep_frac_nz2_N1535": "0.607589898269",
+    "ep_frac_nz2_dm0p5": "0.723560071145",
+    "gap_ratio_nz1_dm0p5": "0.93226348521292",
+    "gap_ratio_nz2_dm0p5": "0.69026141674392",
+    "p1_gev": "0.467512060317",
+    "two_level_pred_rel_shift_2_vs_1": "0.35059480741449"
+  },
+  "caveat": "On 24I-005 and 24I-020, Table III uses fit window (8,9,10)a for |nz|=1 and (9,10,11)a for |nz|=2, so |d2|-|d1| mixes O(E_z^2) nonlinearity with fit-window shift. On 24I-010 both use (8,9,10)a yet |d2| < |d1| (-7.24%), opposite in sign to pure 2-level gap attraction (+35.06% at dm=0.5 GeV); higher opposite-parity states or correlated fluctuations must contribute.",
+  "npi_thresholds_24I": {
+    "24I-005": {
+      "P_wave_gap_p1_gev_at_mNphys": "0.6879594042",
+      "S_wave_gap_rest_gev": "0.3400000000",
+      "ep_frac_nz1_Swave_if_D01_same": "0.5320294641",
+      "ep_frac_nz2_Swave_if_D01_same": "1.064058928",
+      "m_pi_L": "4.569471434",
+      "m_pi_gev": "0.340"
+    },
+    "24I-010": {
+      "P_wave_gap_p1_gev_at_mNphys": "0.7383515734",
+      "S_wave_gap_rest_gev": "0.4200000000",
+      "ep_frac_nz1_Swave_if_D01_same": "0.4306905185",
+      "ep_frac_nz2_Swave_if_D01_same": "0.8613810371",
+      "m_pi_L": "5.644641183",
+      "m_pi_gev": "0.420"
+    },
+    "24I-020": {
+      "P_wave_gap_p1_gev_at_mNphys": "0.8517385720",
+      "S_wave_gap_rest_gev": "0.5760000000",
+      "ep_frac_nz1_Swave_if_D01_same": "0.3140451698",
+      "ep_frac_nz2_Swave_if_D01_same": "0.6280903395",
+      "m_pi_L": "7.741222193",
+      "m_pi_gev": "0.576"
+    }
+  },
+  "richardson_table_III_2607": [
+    {
+      "abs_d2_over_abs_d1_minus_1": "0.119266055046",
+      "beta3_E02_efm": "-0.00043333333333333",
+      "by_rho12": {
+        "0.0": {
+          "rich_stat_err": "0.00151180539606",
+          "rich_tot_err": "0.00211292319890",
+          "z_diff_stat": "-0.8356716505",
+          "z_diff_tot": "-0.6599750073"
+        },
+        "0.3": {
+          "rich_stat_err": "0.00140103136613",
+          "rich_tot_err": "0.00199077779391",
+          "z_diff_stat": "-0.9988186647",
+          "z_diff_tot": "-0.7836173214"
+        },
+        "0.5": {
+          "rich_stat_err": "0.00132203546767",
+          "rich_tot_err": "0.00190500150785",
+          "z_diff_stat": "-1.181818182",
+          "z_diff_tot": "-0.9191654746"
+        },
+        "0.7": {
+          "rich_stat_err": "0.00123800915452",
+          "rich_tot_err": "0.00181517637300",
+          "z_diff_stat": "-1.525720712",
+          "z_diff_tot": "-1.163478397"
+        },
+        "0.9": {
+          "rich_stat_err": "0.00114784822845",
+          "rich_tot_err": "0.00172066841235",
+          "z_diff_stat": "-2.642625792",
+          "z_diff_tot": "-1.844807850"
+        },
+        "0.95": {
+          "rich_stat_err": "0.00112417871256",
+          "rich_tot_err": "0.00169621885832",
+          "z_diff_stat": "-3.737237235",
+          "z_diff_tot": "-2.340134740"
+        }
+      },
+      "d1_efm": "-0.01090000000",
+      "d2_efm": "-0.01220000000",
+      "d_rich_efm": "-0.010466666666667",
+      "ensemble": "24I-020",
+      "m_pi_gev": "0.576",
+      "nz1_fit": "(8,9,10)a",
+      "nz2_fit": "(9,10,11)a",
+      "same_sign_as_2level_gap_attraction": true
+    },
+    {
+      "abs_d2_over_abs_d1_minus_1": "-0.0723684210526",
+      "beta3_E02_efm": "0.00036666666666667",
+      "by_rho12": {
+        "0.0": {
+          "rich_stat_err": "0.00135973853696",
+          "rich_tot_err": "0.00151767365838",
+          "z_diff_stat": "0.8589556904",
+          "z_diff_tot": "0.7817359600"
+        },
+        "0.3": {
+          "rich_stat_err": "0.00127888840622",
+          "rich_tot_err": "0.00143129324657",
+          "z_diff_stat": "1.021324360",
+          "z_diff_tot": "0.9274033567"
+        },
+        "0.5": {
+          "rich_stat_err": "0.00122202018532",
+          "rich_tot_err": "0.00137068536649",
+          "z_diff_stat": "1.200198396",
+          "z_diff_tot": "1.086634370"
+        },
+        "0.7": {
+          "rich_stat_err": "0.00116237305161",
+          "rich_tot_err": "0.00130727058795",
+          "z_diff_stat": "1.525425540",
+          "z_diff_tot": "1.372160126"
+        },
+        "0.9": {
+          "rich_stat_err": "0.00109949483350",
+          "rich_tot_err": "0.00124061855796",
+          "z_diff_stat": "2.459674775",
+          "z_diff_tot": "2.154989380"
+        },
+        "0.95": {
+          "rich_stat_err": "0.00108320512062",
+          "rich_tot_err": "0.00122338829094",
+          "z_diff_stat": "3.175426481",
+          "z_diff_tot": "2.707786765"
+        }
+      },
+      "d1_efm": "-0.01520000000",
+      "d2_efm": "-0.01410000000",
+      "d_rich_efm": "-0.015566666666667",
+      "ensemble": "24I-010",
+      "m_pi_gev": "0.420",
+      "nz1_fit": "(8,9,10)a",
+      "nz2_fit": "(8,9,10)a",
+      "same_sign_as_2level_gap_attraction": false
+    },
+    {
+      "abs_d2_over_abs_d1_minus_1": "-0.101562500000",
+      "beta3_E02_efm": "0.00043333333333333",
+      "by_rho12": {
+        "0.0": {
+          "rich_stat_err": "0.00163435342295",
+          "rich_tot_err": "0.00176509363932",
+          "z_diff_stat": "0.8322397196",
+          "z_diff_tot": "0.6467741736"
+        },
+        "0.3": {
+          "rich_stat_err": "0.00153333333333",
+          "rich_tot_err": "0.00160893166109",
+          "z_diff_stat": "0.9912407072",
+          "z_diff_tot": "0.7694480142"
+        },
+        "0.5": {
+          "rich_stat_err": "0.00146211414663",
+          "rich_tot_err": "0.00149579347273",
+          "z_diff_stat": "1.167434463",
+          "z_diff_tot": "0.9048428771"
+        },
+        "0.7": {
+          "rich_stat_err": "0.00138724346978",
+          "rich_tot_err": "0.00137336635172",
+          "z_diff_stat": "1.491202270",
+          "z_diff_tot": "1.151839688"
+        },
+        "0.9": {
+          "rich_stat_err": "0.00130809445802",
+          "rich_tot_err": "0.00123889957585",
+          "z_diff_stat": "2.456769075",
+          "z_diff_tot": "1.869657342"
+        },
+        "0.95": {
+          "rich_stat_err": "0.00128754719439",
+          "rich_tot_err": "0.00120293657971",
+          "z_diff_stat": "3.250000000",
+          "z_diff_tot": "2.431385347"
+        }
+      },
+      "d1_efm": "-0.01280000000",
+      "d2_efm": "-0.01150000000",
+      "d_rich_efm": "-0.013233333333333",
+      "ensemble": "24I-005",
+      "m_pi_gev": "0.340",
+      "nz1_fit": "(8,9,10)a",
+      "nz2_fit": "(9,10,11)a",
+      "same_sign_as_2level_gap_attraction": false
+    }
+  ],
+  "status": "PASS",
+  "symbolic_checks": {
+    "S_pseudo_hermitian_exact": true,
+    "abj_dA4_ground_state_zero_and_boundary_exact": true,
+    "biorthogonality_exact": true,
+    "feynman_hellmann_odd_in_Ez_exact": true,
+    "gap_attraction_sqrt_de2_minus_4a2": true,
+    "idempotent_rank1_projectors_exact": true,
+    "richardson_cancels_O_Ez2_leaves_minus_4_c4_Ez4": true,
+    "right_eigenvector_overlap_2a_over_de": true,
+    "two_level_O_Ez2_coeff_plus_2_over_de2": true,
+    "two_level_O_Ez4_coeff_plus_6_over_de4": true
+  },
+  "theorem": "T2_nonhermitian_gevp_and_richardson"
+}
