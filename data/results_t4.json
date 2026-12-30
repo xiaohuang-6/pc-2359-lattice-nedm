@@ -132,29 +132,28 @@
       "relative_chi_t_bias": "-0.00107070962753"
     }
   ],
-  "single_slice_snr_24I": {
+  "gluonic_slice_correlator_bound_24I": {
     "Lt_fm": "7.072000000",
     "T_lat": 64,
-    "m_etap_gev_2607_tbl2": "0.92300000",
-    "m_ps_gev_2607_tbl2": "0.31800000",
-    "snr_gain_fixed_signal_etap": "15.67844128",
-    "snr_gain_matched_window_etap": "4.066902340",
-    "snr_gain_matched_window_ps": "2.387132102",
+    "positive_ar1_gluonic_ratio_withdrawn": true,
+    "rp_continuum_upper_bound_ratio": "64.00000000",
     "snr_gain_uncorrelated_sqrtT": "8.000000000",
-    "var_ratio_global_over_slice_etap": "245.813521023",
-    "var_ratio_global_over_slice_ps": "657.793683356",
-    "var_ratio_matched_window_etap": "16.5396946398",
-    "var_ratio_uncorrelated_T": "64.00000000"
+    "toy_neg_tail_eps": "0.0500000",
+    "toy_neg_tail_identity_err": "0e-75",
+    "toy_neg_tail_note": "Illustrative reflection-positive negative-tail kernel verifying 0 < Var(Q_global)/Var(q_slice) < T; not a lattice-QCD SNR prediction.",
+    "toy_neg_tail_var_ratio": "54.9093239489",
+    "var_ratio_uncorrelated_T": "64.00000000",
+    "withdrawn_reason": "arXiv:2607.10606v1 Table II (m_1=0.923 GeV, m_0=0.318 GeV) fits positive pseudoscalar quark-loop correlators (explicitly noted on p. 13), whereas the nEDM uses the gluonic charge q_top^G whose Euclidean correlator reflection positivity requires to be non-positive at nonzero separation (continuum) and beyond the gradient-flow smearing radius ~sqrt(8 t_gf) at finite t_gf (arXiv:hep-lat/0504005v1). No universal t_gf-independent positive-AR(1) variance ratio or SNR gain is claimed."
   },
   "status": "PASS",
   "symbolic_checks": {
     "ar1_tau_int_exact": true,
-    "correlated_slice_sum_T4_exact": true,
     "excess_kurtosis_minus_12b2_over_chiV": true,
     "gaussian_truncation_derivative_exact": true,
     "kappa2_eq_chiV": true,
     "kappa4_eq_minus_12_chiV_b2": true,
     "kappa6_eq_360_chiV_b4": true,
+    "reflection_positivity_var_bound_T4_exact": true,
     "theta3_rel_bias_minus_2b2_theta2": true
   },
   "theorem": "T4_topological_sampling_and_freezing",

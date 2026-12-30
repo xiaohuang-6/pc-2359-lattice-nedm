@@ -3,11 +3,12 @@ benchmark (solve.cpp, 1.074e9 correlated samples), Gauss-Markov GLS optimal-desi
 proving strict dominance over unweighted OLS under correlated exponentially growing noise,
 honest benchmark-limitation audit, and exact next-generation nEDM precision target budget.
 
-In --generate mode (run on compute node with --jobs-dir or PC2359_JOBS_DIR): reads
-results_0..3.json read-only, computes exact residuals against closed-form formulas across
-all 32,768 rows, records SHA-256 provenance, and writes compact data/results_t5.json.
+In --generate mode: reads benchmark/results_0..3.json (or --jobs-dir / PC2359_JOBS_DIR) read-only,
+computes exact residuals against closed-form formulas across all 32,768 rows, records SHA-256
+provenance, and writes compact data/results_t5.json.
 In --verify mode (offline, clean-clone safe): re-proves all SymPy/Arb closed-form theorems,
-GLS optimality bounds, and next-gen budget, and asserts exact consistency with results_t5.json.
+GLS optimality bounds, and next-gen budget, AND reruns the full 32,768-row audit directly from
+benchmark/solve.cpp and benchmark/results_0..3.json, asserting exact equality with results_t5.json.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from common import (
     EXP_DN_LIMIT90_ECM,
     LIT_RESULTS,
     NEXTGEN_DN_TARGET_ECM,
+    ROOT,
     read_json,
     refuse_optimized_python,
     write_canonical_json,
@@ -343,19 +345,23 @@ def main() -> None:
     args = ap.parse_args()
     out_path = DATA_DIR / "results_t5.json"
     theory = symbolic_and_arb_theory()
+    default_bench = ROOT / "benchmark"
+    jd = args.jobs_dir or os.environ.get("PC2359_JOBS_DIR") or str(default_bench)
     if args.generate:
-        jd = args.jobs_dir or os.environ.get("PC2359_JOBS_DIR")
-        assert jd, "Provide --jobs-dir or PC2359_JOBS_DIR for --generate"
+        assert Path(jd).is_dir(), f"Missing benchmark/jobs directory: {jd}"
         audit = audit_hpc_pivot(Path(jd))
         payload = {"theorem": "T5_pivot_audit_and_gls_design", **theory, "hpc_pivot_audit": audit, "status": "PASS"}
         write_canonical_json(out_path, payload)
         print(f"T5_GENERATED {out_path} total_rows={audit['total_rows_audited']}")
     else:
         assert out_path.exists(), f"Missing {out_path}"
+        assert Path(jd).is_dir(), f"Missing benchmark directory for full rerun: {jd}"
         saved = read_json(out_path)
         for k, v in theory.items():
             assert saved[k] == v, f"T5 mismatch in section {k}"
+        live_audit = audit_hpc_pivot(Path(jd))
         aud = saved["hpc_pivot_audit"]
+        assert live_audit == aud, "T5 full 32,768-row rerun audit mismatch against saved data/results_t5.json"
         assert aud["total_rows_audited"] == 32768
         assert aud["total_pseudoexperiments"] == 32768 * 32768
         assert len(aud["tasks"]) == 4
@@ -365,7 +371,7 @@ def main() -> None:
             assert abs(float(row["plateau_var_ratio_mean"]) - 1.0) < 0.01
             assert abs(float(row["ols_var_ratio_mean"]) - 1.0) < 0.01
             assert abs(float(row["cubic_nuisance_resid_std"]) - 0.002) < 0.0002
-        print("T5_VERIFY=PASS")
+        print(f"T5_VERIFY=PASS rows={live_audit['total_rows_audited']} rerun=True")
 
 
 if __name__ == "__main__":

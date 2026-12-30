@@ -2,7 +2,7 @@
 
 Strictly separates `checked_by_calculation` entries (every flag computed dynamically from
 verbatim printed quantities — zero hardcoded verified/confirmed booleans) from
-`manual_reading_only` entries (17 inspected arXiv PDFs listed with exact locator notes).
+`manual_reading_only` entries (18 inspected arXiv PDFs listed with exact locator notes).
 """
 
 from __future__ import annotations
@@ -187,17 +187,20 @@ def build_audit() -> dict:
         "Exact 0.000806 e fm rounds to printed 0.0008 e fm.",
     )
 
-    # AUD-10: Blum 2026 Eq. (47) vs Eq. (51) topological charge normalization
-    # With Tr(T^a T^b) = (1/2) delta^{ab}, g^2/(32 pi^2) G^a G~^a = g^2/(16 pi^2) Tr[G G~].
-    # Eq. (47) prints g^2/(32 pi^2) Tr[G G~] while Eq. (51) prints 1/(16 pi^2) Tr[G G~] (2x coefficient ratio).
+    # AUD-10: Blum 2026 Eq. (47) vs Eq. (51) topological charge normalization (CORRECTED in round-1 review)
+    # Eq. (47) prints g^2/(32 pi^2) eps_{mu nu alpha beta} Tr[G_{mu nu} G_{alpha beta}].
+    # Eq. (51) prints 1/(16 pi^2) Tr[G_{mu nu} G~_{mu nu}] with dual tensor G~_{mu nu} = (1/2) eps_{mu nu alpha beta} G_{alpha beta}
+    # (and g absorbed into G). Since (1/16 pi^2) * (1/2) = 1/(32 pi^2), the two normalizations match identically.
+    eq51_eff_prefactor = (flint.arb(1) / (16 * pi**2)) * flint.arb("0.5")
+    eq47_prefactor = flint.arb(1) / (32 * pi**2)
     add_check(
         "AUD-10",
         "arXiv:2607.10606v1 Eq. (47) vs Eq. (51) & arXiv:2609.00620 Table 3.1",
-        "Prefactor ratio (1/16pi^2) / (1/32pi^2) in Tr[G G~] topological density",
-        flint.arb("2.0"),
+        "Normalization ratio [(1/16pi^2)*(1/2)] / (1/32pi^2) between Eq. (51) and Eq. (47) (g absorbed into G)",
+        eq51_eff_prefactor / eq47_prefactor,
         flint.arb("1.0"),
         0.01,
-        "Eq. (47) prints g^2/(32 pi^2) Tr[G G~] whereas Eq. (51) prints 1/(16 pi^2) Tr[G G~] (factor of 2 convention slip; standard SU(3) fundamental trace Tr(T^a T^b) = delta^{ab}/2 gives g^2/(16 pi^2) Tr[G G~] with G absorbed).",
+        "WITHDRAWN as a discrepancy (round-1 review correction): Eq. (47) has g^2/(32 pi^2) eps_{mu nu alpha beta} Tr[G_{mu nu} G_{alpha beta}], while Eq. (51) has 1/(16 pi^2) Tr[G_{mu nu} G~_{mu nu}] with G~_{mu nu} = (1/2) eps_{mu nu alpha beta} G_{alpha beta} and g absorbed into G; the ratio is identically 1 (and Eq. (48) has g^2/(16 pi^2) eps Tr[G G] = 2 rho_Q, matching 2x Eq. (47)).",
     )
 
     # AUD-11: Abel 2020 (2001.11966) 90% CL limit on |d_n| (two-sided 90% Gaussian quantile z=1.64485)
@@ -243,6 +246,7 @@ def build_audit() -> dict:
         {"arxiv": "2311.06106", "authors": "F. He et al. (2024)", "role": "lattice_BF_proceeding", "locator": "PoS LATTICE2023, 336; preliminary DWF background-field results"},
         {"arxiv": "2004.10449", "authors": "T. Izubuchi, H. Ohki, S. Syritsyn (2020)", "role": "lattice_proceeding", "locator": "PoS LATTICE2019, 290; Weinberg & theta EDM"},
         {"arxiv": "1901.05455", "authors": "S. Syritsyn, T. Izubuchi, H. Ohki (2019)", "role": "lattice_proceeding", "locator": "PoS Confinement2018, 194; qCEDM & theta"},
+        {"arxiv": "hep-lat/0504005", "authors": "I. Horvath et al. (2005)", "role": "reflection_positivity", "locator": "arXiv:hep-lat/0504005v1; Sec. 1 (pp. 1-3 inspected), negativity of gluonic topological charge density correlator at nonzero separation from reflection positivity"},
     ]
 
     n_flagged = sum(1 for c in checks if c["flagged"])

@@ -38,6 +38,17 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror src/cpp17_nedm_crosscheck.cp
 diff -u data/cpp17_crosscheck.json "$TMPD/cpp17_crosscheck.json"
 echo "CPP17_ZERO_WARNING_BUILD=OK"
 
+# 4b. Verify archived synthetic benchmark generator solve.cpp compiles and passes built-in smoke mode
+g++ -O2 -fopenmp benchmark/solve.cpp -o "$TMPD/solve"
+OMP_NUM_THREADS=1 "$TMPD/solve" 2359 0 "$TMPD/solve_smoke.json" test
+python3 -u -B -c '
+import json, sys
+from pathlib import Path
+d = json.loads(Path(sys.argv[1]).read_text())
+assert d["pc"] == 2359 and d["task"] == 0 and len(d["rows"]) == 8 and len(d["columns"]) == 9
+print("BENCHMARK_SOLVE_SMOKE=OK")
+' "$TMPD/solve_smoke.json"
+
 # 5. Offline SymPy, 80-dps Arb, and dynamic primary-source verifiers
 python3 -u -B src/prove_t1_mixing.py --verify
 python3 -u -B src/prove_t2_gevp.py --verify
@@ -46,7 +57,7 @@ python3 -u -B src/prove_t4_topology.py --verify
 python3 -u -B src/prove_t5_pivot_audit.py --verify
 python3 -u -B src/audit_primary_sources.py --verify
 
-# 6. 30-test tamper suite, leak scan, forbidden-file check, C++17 parity, and Markdown math balance
+# 6. 32-test tamper suite, leak scan, forbidden-file check, C++17 parity, and Markdown math balance
 python3 -u -B src/tamper_and_leak_checks.py --verify
 
 # 7. Bytecode count after

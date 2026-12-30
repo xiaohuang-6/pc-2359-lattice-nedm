@@ -1,4 +1,4 @@
-"""Adversarial tamper suite (30 tests), leak scan, forbidden-file check, C++17 parity check,
+"""Adversarial tamper suite (32 tests), leak scan, forbidden-file check, C++17 parity check,
 and Markdown math/header hygiene validator for PC-2359.
 """
 
@@ -66,7 +66,8 @@ def run_cpp_parity() -> dict:
         "T3_dn_135": rdiff(cpp["t3_dn_135_nz1_stat"], float(t3["fits_2607_table_III"]["nz1_stat"]["M1_eq79"]["dn_135"])),
         "T3_dn_139p6": rdiff(cpp["t3_dn_139p6_nz1_stat"], float(t3["fits_2607_table_III"]["nz1_stat"]["M1_eq79"]["dn_139p6"])),
         "T3_sum_k0_z4": rdiff(cpp["t3_sum_k0_z4"], float(next(r["sum_K0"] for r in t3["fv_guo_meissner_1210"] if "m_pi*L=4" in r["ensemble"]))),
-        "T4_var_ratio_etap": rdiff(cpp["t4_var_ratio_etap_24I"], float(t4["single_slice_snr_24I"]["var_ratio_global_over_slice_etap"])),
+        "T4_rp_toy_neg_ratio": rdiff(cpp["t4_rp_toy_neg_ratio"], float(t4["gluonic_slice_correlator_bound_24I"]["toy_neg_tail_var_ratio"])),
+        "T4_rp_identity_err": cpp["t4_rp_identity_err"],
         "T4_trunc_bias_c2": rdiff(cpp["t4_trunc_bias_c2"], float(next(r["relative_chi_t_bias"] for r in t4["fixed_Qmax_truncation_bias"] if r["Q_max_over_rmsQ"] == "2.0"))),
         "T5_plat_rmse": rdiff(cpp["t5_analytic_plat_rmse"], float(t5["benchmark_analytic_row"]["plateau_rmse"])),
         "T5_ols_rmse": rdiff(cpp["t5_analytic_ols_rmse"], float(t5["benchmark_analytic_row"]["ols_rmse"])),
@@ -122,7 +123,7 @@ def run_tamper_suite() -> list[dict]:
 
     # T4 tampers (19-23)
     tests.append(must_reject("T19_b2_positive_wrong", lambda: float(t4["topological_inputs"]["b2_2604"]) > 0.0))
-    tests.append(must_reject("T20_corr_var_ratio_lt_T", lambda: float(t4["single_slice_snr_24I"]["var_ratio_global_over_slice_etap"]) < 64.0))
+    tests.append(must_reject("T20_gluonic_rp_violated_ratio_gt_T", lambda: float(t4["gluonic_slice_correlator_bound_24I"]["toy_neg_tail_var_ratio"]) > float(t4["gluonic_slice_correlator_bound_24I"]["rp_continuum_upper_bound_ratio"]) or not t4["gluonic_slice_correlator_bound_24I"]["positive_ar1_gluonic_ratio_withdrawn"]))
     tests.append(must_reject("T21_trunc_bias_positive", lambda: float(t4["fixed_Qmax_truncation_bias"][0]["relative_chi_t_bias"]) >= 0.0))
     tests.append(must_reject("T22_theta3_bias_exceeds_1_at_1e_10", lambda: float(t4["theta3_relative_bias_bound"]["1e-10"]) > 1e-18))
     tests.append(must_reject("T23_tau_int_improves_Neff", lambda: float(t4["autocorrelation_N_eff"][-1]["N_eff_per_1000_cfg"]) >= float(t4["autocorrelation_N_eff"][0]["N_eff_per_1000_cfg"])))
@@ -144,7 +145,16 @@ def run_tamper_suite() -> list[dict]:
         return bad_sha == fmeta["sha256"]
     tests.append(must_reject("T30_manifest_sha256_bitflip", tamper_manifest))
 
-    assert len(tests) == 30
+    # Round-1 review regression tampers (31-32)
+    aud10 = next(c for c in aud["checked_by_calculation"] if c["id"] == "AUD-10")
+    tests.append(must_reject("T31_aud10_factor2_regression", lambda: aud10["flagged"] or abs(float(aud10["computed_value"]) - 1.0) > 1e-10))
+    def tamper_solve_sha() -> bool:
+        real_sha = hashlib.sha256((ROOT / "benchmark" / "solve.cpp").read_bytes()).hexdigest()
+        bad_sha = ("0" if real_sha[0] != "0" else "1") + real_sha[1:]
+        return bad_sha == t5["hpc_pivot_audit"]["solve_cpp_sha256"]
+    tests.append(must_reject("T32_benchmark_solve_cpp_sha256_mismatch", tamper_solve_sha))
+
+    assert len(tests) == 32
     return tests
 
 
@@ -239,7 +249,7 @@ def main() -> None:
         for iss in md_res["issues"]:
             print("MD_ISSUE:", iss, file=sys.stderr)
         sys.exit(1)
-    assert len(tampers) == 30 and all(t["rejected"] for t in tampers)
+    assert len(tampers) == 32 and all(t["rejected"] for t in tampers)
     print("TAMPER_AND_LEAK_VERIFY=PASS")
 
 

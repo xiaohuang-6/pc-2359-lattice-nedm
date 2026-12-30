@@ -212,10 +212,23 @@ int main(int argc, char** argv) {
   const double c1_lo = -kGa * (-17.2e-3) * kHbarc / (8.0 * kPi * kPi * kFpi * kMpi0 * kMpi0);
   const double sk0_4 = lattice_k0_sum(4.0, 10);
 
-  // T4: Single-slice correlated variance ratio on 24I (T=64, m_etap=0.923 GeV) & Gaussian truncation at c=2
-  const double r_etap = std::exp(-0.923 * 0.1105 / kHbarc);
-  const double t4_var_ratio = 64.0 * (1.0 + r_etap) / (1.0 - r_etap) -
-                              2.0 * r_etap * (1.0 - std::pow(r_etap, 64)) / ((1.0 - r_etap) * (1.0 - r_etap));
+  // T4: Illustrative reflection-positive negative-tail variance-bound check (T=64) & Gaussian truncation at c=2
+  // (Positive-AR(1) gluonic ratio withdrawn in round-1 review per arXiv:hep-lat/0504005v1.)
+  const double toy_eps = 0.05;
+  const double toy_r = std::exp(-0.923 * 0.1105 / kHbarc);
+  auto toy_c = [&](int tau) -> double { return tau == 0 ? 1.0 : -toy_eps * std::pow(toy_r, tau); };
+  double toy_double = 0.0;
+  for (int i = 0; i < 64; ++i) {
+    for (int j = 0; j < 64; ++j) {
+      toy_double += toy_c(std::abs(i - j));
+    }
+  }
+  double toy_closed = 64.0 * toy_c(0);
+  for (int tau = 1; tau < 64; ++tau) {
+    toy_closed += 2.0 * static_cast<double>(64 - tau) * toy_c(tau);
+  }
+  const double t4_rp_id_err = std::fabs(toy_double - toy_closed);
+  const double t4_rp_toy_neg_ratio = toy_closed;
   const double c_tr = 2.0;
   const double phi2 = std::exp(-0.5 * c_tr * c_tr) / std::sqrt(2.0 * kPi);
   const double prob2 = std::erf(c_tr / std::sqrt(2.0));
@@ -287,7 +300,8 @@ int main(int argc, char** argv) {
       << "  \"t3_dn_135_nz1_stat\": " << dn135 << ",\n"
       << "  \"t3_dn_139p6_nz1_stat\": " << dn139 << ",\n"
       << "  \"t3_sum_k0_z4\": " << sk0_4 << ",\n"
-      << "  \"t4_var_ratio_etap_24I\": " << t4_var_ratio << ",\n"
+      << "  \"t4_rp_identity_err\": " << t4_rp_id_err << ",\n"
+      << "  \"t4_rp_toy_neg_ratio\": " << t4_rp_toy_neg_ratio << ",\n"
       << "  \"t4_trunc_bias_c2\": " << t4_trunc_bias2 << ",\n"
       << "  \"t5_analytic_plat_rmse\": " << plat_rmse << ",\n"
       << "  \"t5_analytic_ols_rmse\": " << ols_rmse << ",\n"

@@ -1,10 +1,11 @@
-"""Theorem 4: Exact topological-sampling variance scaling (single time-slice Feynman-Hellmann
-vs global Q), correlated eta'-length SNR gain, RMS |Q| across published ensembles,
-exact Gaussian/Hermite fixed-|Q| <= Q_max truncation bias, Markov N_eff under topological freezing,
-b_2 non-Gaussianity, and O(theta_bar^3) Taylor-expansion truncation bound.
+"""Theorem 4: Exact topological cumulants and O(theta_bar^3) truncation bound, reflection-positivity
+variance bound for gluonic time-slice correlators (withdrawing the round-0 positive-AR(1)
+gluonic variance ratio and SNR gains), RMS |Q| across published ensembles, exact Gaussian/Hermite
+fixed-|Q| <= Q_max truncation bias, and Markov N_eff under topological freezing.
 
-Primary sources: arXiv:2604.28035 Eq. (53), arXiv:2607.10606 Table I & II,
-arXiv:2101.07230 Table I & Sec. IV, arXiv:2301.04331 Table I, arXiv:2011.01084.
+Primary sources: arXiv:2604.28035 Eq. (53), arXiv:2607.10606 Table I & II (p. 13),
+arXiv:hep-lat/0504005v1, arXiv:2101.07230 Table I & Sec. IV, arXiv:2301.04331 Table I,
+arXiv:2011.01084.
 """
 
 from __future__ import annotations
@@ -75,13 +76,17 @@ def prove_t4() -> dict:
     num_t = sp.erf(c_sym / sp.sqrt(2)) - sp.sqrt(2 / sp.pi) * c_sym * sp.exp(-c_sym**2 / 2)
     assert sp.simplify(sp.diff(num_t, c_sym) - sp.sqrt(2 / sp.pi) * c_sym**2 * sp.exp(-c_sym**2 / 2)) == 0
 
-    # (d) Exact correlated time-slice variance formula for q(t) with exponential autocorrelation exp(-|t|/xi):
-    # Sum_{t, t'=0}^{T-1} exp(-|t-t'|/xi) = T * (1 + r)/(1 - r) - 2 r (1 - r^T)/(1 - r)^2, where r = exp(-1/xi)
-    T_s, r_s = sp.symbols("T r", positive=True)
-    S_geom = T_s * (1 + r_s) / (1 - r_s) - 2 * r_s * (1 - r_s**T_s) / (1 - r_s) ** 2
-    # Check exact value at T = 4: 4 + 6r + 4r^2 + 2r^3
-    explicit_4 = sum(r_s ** abs(i - j) for i in range(4) for j in range(4))
-    assert sp.simplify(S_geom.subs(T_s, 4) - explicit_4) == 0
+    # (d) Exact stationary time-slice variance identity & reflection-positivity upper bound:
+    # For any stationary correlator C_q(tau) = <q(t+tau) q(t)> with C_q(0) > 0 and C_q(tau) <= 0
+    # for tau != 0 (continuum/unsmeared reflection positivity of the pseudoscalar gluonic charge,
+    # arXiv:hep-lat/0504005v1):
+    #   Var(Q_global) = sum_{t,t'=0}^{T-1} C_q(|t-t'|) = T C_q(0) + 2 sum_{tau=1}^{T-1} (T-tau) C_q(tau) <= T C_q(0).
+    c0_s, c1_s, c2_s, c3_s = sp.symbols("c0 c1 c2 c3")
+    c_map = {0: c0_s, 1: c1_s, 2: c2_s, 3: c3_s}
+    var_sum_4 = sum(c_map[abs(i - j)] for i in range(4) for j in range(4))
+    var_id_4 = 4 * c0_s + 2 * (3 * c1_s + 2 * c2_s + 1 * c3_s)
+    assert sp.simplify(var_sum_4 - var_id_4) == 0
+    assert all(2 * (4 - tau) > 0 for tau in range(1, 4))
 
     # (e) Exact Markov-chain effective sample size (Sokal/Wolff):
     # N_eff = N / (2 * tau_int), where for AR(1) rho(k) = exp(-k/tau), tau_int = 1/2 + sum_{k>=1} rho(k) = (1+rho)/(2(1-rho))
@@ -102,40 +107,28 @@ def prove_t4() -> dict:
     chi_pndme_14 = flint.arb("0.066")
     chi_pndme_fm4 = (chi_pndme_14 / hbarc) ** 4
 
-    # Single-time-slice vs global-Q SNR gain on RBC/UKQCD 24I (T = 64, a = 0.1105 fm)
-    # Using eta'-like correlation mass from 2607.10606 Table II: m_1 = 0.923(37) GeV (24I-005 m_f=0.005)
+    # Time-slice vs global-Q variance on RBC/UKQCD 24I (T = 64, a = 0.1105 fm):
+    # ROUND-1 CORRECTION: The round-0 positive-AR(1) ratio (245.81) and SNR gains (15.68x, 4.07x, 2.39x)
+    # are WITHDRAWN because arXiv:2607.10606v1 Table II fits positive pseudoscalar quark-loop correlators
+    # (p. 13), whereas the nEDM uses the gluonic topological charge q_top^G whose Euclidean correlator
+    # reflection positivity forces to be non-positive at nonzero separation (continuum) and beyond the
+    # gradient-flow smearing radius ~sqrt(8 t_gf) at finite t_gf (arXiv:hep-lat/0504005v1).
+    # We report only: (i) the toy uncorrelated-slice reference T = 64 (sqrt(T) = 8), and
+    # (ii) an illustrative (non-QCD-prediction) negative-tail kernel verifying Var(Q_global)/Var(q_slice) <= T
+    # with positive global susceptibility (Var(Q_global) > 0).
     T_24I = 64
     a_24I_fm = flint.arb("0.1105")
-    m_etap_gev = flint.arb("0.923")
-    r_etap = (-(m_etap_gev * a_24I_fm / hbarc)).exp()
-    var_ratio_uncorr = flint.arb(T_24I)
-    var_ratio_corr = (
-        flint.arb(T_24I) * (1 + r_etap) / (1 - r_etap)
-        - 2 * r_etap * (1 - r_etap**T_24I) / (1 - r_etap) ** 2
-    )
-    # Also continuum limit L_t * m_etap / 2 approximation:
     Lt_fm = T_24I * a_24I_fm
-    cont_var_ratio = Lt_fm * m_etap_gev / hbarc / 2  # Wait: int_{-inf}^{inf} e^{-m|t|} dt = 2/m => V_ratio = T*a / (2/m) = T*a*m/2!
-    # Also test light-pion-loop pseudoscalar density (m_0 = 0.318 GeV, 2607.10606 Table II)!
-    m_ps_gev = flint.arb("0.318")
-    r_ps = (-(m_ps_gev * a_24I_fm / hbarc)).exp()
-    var_ratio_ps = (
-        flint.arb(T_24I) * (1 + r_ps) / (1 - r_ps)
-        - 2 * r_ps * (1 - r_ps**T_24I) / (1 - r_ps) ** 2
-    )
-    # Wait: S_geom is Var(Q_global) / Var(q_slice), NOT the ideal independent ratio — check:
-    # Var(q_slice) = 1, Var(sum q_t) = S_geom = T*(1+r)/(1-r) - ...!
-    # So the TRUE variance ratio Var(Q_global) / Var(q_slice) IS S_geom (LARGER than T when adjacent slices are positively correlated)!
-    # Check: if q_t is smoothed by correlation length xi = 1/m, then Var(Q_global) = T * (2 xi / a) * Var(q_slice),
-    # WAIT: that assumes the signal Cov(O, Q_global) == Cov(O, q_slice)!
-    # If instead the signal itself spans width w_sig = 2 xi / a slices (so summing w_sig slices gives w_sig * signal),
-    # then the fair SNR^2 ratio is (T_eff / w_sig_eff) = (T*a) / (2/m) = T*a*m/2!
-    # Compute BOTH exact ratios explicitly!
-    snr_gain_fixed_signal_etap = var_ratio_corr.sqrt()
-    # Fair matched-window (signal spread 2/m_etap) SNR^2 ratio = (L_t / (2/m_etap)):
-    snr_gain_matched_etap = cont_var_ratio.sqrt()
-    snr_gain_matched_ps = (Lt_fm * m_ps_gev / hbarc / 2).sqrt()
+    var_ratio_uncorr = flint.arb(T_24I)
     snr_gain_uncorr = var_ratio_uncorr.sqrt()
+    toy_eps = flint.arb("0.05")
+    toy_decay = (-(flint.arb("0.923") * a_24I_fm / hbarc)).exp()
+    def toy_c(tau: int) -> flint.arb:
+        return flint.arb(1) if tau == 0 else -toy_eps * (toy_decay ** tau)
+    toy_var_double = sum(toy_c(abs(i - j)) for i in range(T_24I) for j in range(T_24I))
+    toy_var_closed = flint.arb(T_24I) * toy_c(0) + 2 * sum((T_24I - tau) * toy_c(tau) for tau in range(1, T_24I))
+    assert abs(toy_var_double - toy_var_closed) < flint.arb("1e-70")
+    assert float(toy_var_closed) > 0.0 and float(toy_var_closed) < float(T_24I)
 
     # 3. RMS |Q| = sqrt(chi_t * V_4) and excess kurtosis across published ensembles
     # Note: chiral suppression scales chi_t(m_pi) ~ chi_phys * (m_pi^2 / m_pi_phys^2) in LO ChPT for m_u = m_d << m_s!
@@ -212,7 +205,7 @@ def prove_t4() -> dict:
             "excess_kurtosis_minus_12b2_over_chiV": True,
             "theta3_rel_bias_minus_2b2_theta2": True,
             "gaussian_truncation_derivative_exact": True,
-            "correlated_slice_sum_T4_exact": True,
+            "reflection_positivity_var_bound_T4_exact": True,
             "ar1_tau_int_exact": True,
         },
         "topological_inputs": {
@@ -223,19 +216,25 @@ def prove_t4() -> dict:
             "b2_2604": arb_str(b2_val, 6),
             "b4_2604": arb_str(b4_val, 6),
         },
-        "single_slice_snr_24I": {
+        "gluonic_slice_correlator_bound_24I": {
             "T_lat": T_24I,
             "Lt_fm": arb_str(Lt_fm, 10),
-            "m_etap_gev_2607_tbl2": arb_str(m_etap_gev, 8),
-            "m_ps_gev_2607_tbl2": arb_str(m_ps_gev, 8),
+            "positive_ar1_gluonic_ratio_withdrawn": True,
+            "withdrawn_reason": (
+                "arXiv:2607.10606v1 Table II (m_1=0.923 GeV, m_0=0.318 GeV) fits positive pseudoscalar "
+                "quark-loop correlators (explicitly noted on p. 13), whereas the nEDM uses the gluonic "
+                "charge q_top^G whose Euclidean correlator reflection positivity requires to be non-positive "
+                "at nonzero separation (continuum) and beyond the gradient-flow smearing radius ~sqrt(8 t_gf) "
+                "at finite t_gf (arXiv:hep-lat/0504005v1). No universal t_gf-independent positive-AR(1) "
+                "variance ratio or SNR gain is claimed."
+            ),
             "var_ratio_uncorrelated_T": arb_str(var_ratio_uncorr, 10),
             "snr_gain_uncorrelated_sqrtT": arb_str(snr_gain_uncorr, 10),
-            "var_ratio_global_over_slice_etap": arb_str(var_ratio_corr, 12),
-            "snr_gain_fixed_signal_etap": arb_str(snr_gain_fixed_signal_etap, 10),
-            "var_ratio_matched_window_etap": arb_str(cont_var_ratio, 12),
-            "snr_gain_matched_window_etap": arb_str(snr_gain_matched_etap, 10),
-            "var_ratio_global_over_slice_ps": arb_str(var_ratio_ps, 12),
-            "snr_gain_matched_window_ps": arb_str(snr_gain_matched_ps, 10),
+            "rp_continuum_upper_bound_ratio": arb_str(var_ratio_uncorr, 10),
+            "toy_neg_tail_eps": arb_str(toy_eps, 6),
+            "toy_neg_tail_var_ratio": arb_str(toy_var_closed, 12),
+            "toy_neg_tail_identity_err": arb_str(abs(toy_var_double - toy_var_closed), 6),
+            "toy_neg_tail_note": "Illustrative reflection-positive negative-tail kernel verifying 0 < Var(Q_global)/Var(q_slice) < T; not a lattice-QCD SNR prediction.",
         },
         "ensemble_rms_Q": q_rows,
         "fixed_Qmax_truncation_bias": trunc_rows,
