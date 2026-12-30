@@ -1,5 +1,6 @@
 """Theorem 3: Exact chiral-extrapolation conditioning & leverage of arXiv:2607.10606v1 Table III,
-4-ansatz model-sensitivity spread (without claiming LO ChPT validity at heavy m_pi),
+goodness-of-fit-filtered chiral ansatz comparison (withdrawing the round-0/1 4-ansatz 0.003702 e fm
+/ 4.1x spread because M2 and M3 fail chi^2/dof on 2 dof),
 Guo-Meissner (arXiv:1210.5887) p-regime finite-volume Bessel K_0 / NLO-asymptotic corrections,
 arXiv:1902.03254 Table 5-6 continuum/chiral check, correlation-aware FF vs BF compatibility matrix,
 and Abel 2020 |theta_bar| bounds.
@@ -109,6 +110,19 @@ def lattice_k0_sum(z: float, nmax: int = 10) -> mp.mpf:
     return s
 
 
+def chi2_p_value(chi2_val: flint.arb, dof: int) -> mp.mpf:
+    """Exact upper-tail chi-square p-value in 60-dps mpmath (cross-checked against closed forms)."""
+    c = mp.mpf(chi2_val.str(40, radius=False))
+    p = mp.gammainc(mp.mpf(dof) / 2, c / 2, regularized=True)
+    if dof == 1:
+        p_cf = mp.erfc(mp.sqrt(c / 2))
+        assert abs(p - p_cf) <= mp.mpf("1e-35") * max(mp.mpf(1), p_cf)
+    elif dof == 2:
+        p_cf = mp.exp(-c / 2)
+        assert abs(p - p_cf) <= mp.mpf("1e-35") * max(mp.mpf(1), p_cf)
+    return p
+
+
 def prove_t3() -> dict:
     # 1. Symbolic check of 3D Poisson-summation FV identity and Guo-Meissner (1210.5887) Eq. (D.4) & (4.6)
     M, L, mN = sp.symbols("M L mN", positive=True)
@@ -204,6 +218,7 @@ def prove_t3() -> dict:
                 "c0_fit": arb_str(c0_fix, 12),
                 "c0_err": arb_str(c0_err, 12),
                 "chi2_dof2": arb_str(chi2_fix, 12),
+                "p_value": mp_str(chi2_p_value(chi2_fix, 2), 8),
                 "dn_135": arb_str(val_135, 12),
                 "dn_135_stat": arb_str(err_135, 12),
                 "dn_139p6": arb_str(val_139, 12),
@@ -230,6 +245,7 @@ def prove_t3() -> dict:
                 "c1_err": arb_str(wls["c11"].sqrt(), 14),
                 "corr_c0_c1": arb_str(wls["corr01"], 14),
                 "chi2_dof1": arb_str(wls["chi2"], 14),
+                "p_value": mp_str(chi2_p_value(wls["chi2"], 1), 8),
                 "gram_cond_kappa2": arb_str(wls["kappa2"], 14),
                 "leverage_576_420_340": [arb_str(lv, 12) for lv in wls["leverage"]],
                 "dn_135": arb_str(v135, 14),
@@ -243,6 +259,7 @@ def prove_t3() -> dict:
                 "c0": arb_str(c0_lin, 12),
                 "c0_err": arb_str(c0_lin_err, 12),
                 "chi2_dof2": arb_str(chi2_lin, 12),
+                "p_value": mp_str(chi2_p_value(chi2_lin, 2), 8),
                 "dn_135": arb_str(c0_lin * m_pi0**2, 12),
                 "dn_135_err": arb_str(c0_lin_err * m_pi0**2, 12),
             },
@@ -250,24 +267,57 @@ def prove_t3() -> dict:
                 "c0": arb_str(wls4["b0"], 12),
                 "c2": arb_str(wls4["b1"], 12),
                 "chi2_dof1": arb_str(wls4["chi2"], 12),
+                "p_value": mp_str(chi2_p_value(wls4["chi2"], 1), 8),
                 "dn_135": arb_str(v4_135, 12),
                 "dn_135_err": arb_str(e4_135, 12),
             },
         }
 
-    # Note: Model spread across M1, M2a, M3, M4 on nz=1 total errors at m_pi = 135 MeV!
+    # Revision-2 fix: withdraw the round-0/1 4-ansatz spread (0.003702 e fm, 4.1x Blum total error)
+    # because M2 and M3 fail goodness-of-fit on 2 dof (chi^2 = 24.80, 28.34, 71.73; p < 1e-5).
+    # Restrict the reported model spread strictly to ansatze with goodness-of-fit p >= 0.05!
     nz1t = fits_2607["nz1_tot"]
-    spread_vals = [
-        float(nz1t["M1_eq79"]["dn_135"]),
-        float(nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_17p2"]["dn_135"]),
-        float(nz1t["M3_linear_m2"]["dn_135"]),
-        float(nz1t["M4_quad_m2_m4"]["dn_135"]),
+    blum_tot_err = (flint.arb(LIT_RESULTS["Blum2026"]["dn_stat"]) ** 2 + flint.arb(LIT_RESULTS["Blum2026"]["dn_sys"]) ** 2).sqrt()
+    candidates = [
+        ("M1_eq79", nz1t["M1_eq79"]["dn_135"], nz1t["M1_eq79"]["chi2_dof1"], 1, nz1t["M1_eq79"]["p_value"]),
+        ("M2_fixed_c1_g0_17p2", nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_17p2"]["dn_135"], nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_17p2"]["chi2_dof2"], 2, nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_17p2"]["p_value"]),
+        ("M2_fixed_c1_g0_15p5", nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_15p5"]["dn_135"], nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_15p5"]["chi2_dof2"], 2, nz1t["M2_fixed_c1"]["M2_fixed_c1_g0_15p5"]["p_value"]),
+        ("M3_linear_m2", nz1t["M3_linear_m2"]["dn_135"], nz1t["M3_linear_m2"]["chi2_dof2"], 2, nz1t["M3_linear_m2"]["p_value"]),
+        ("M4_quad_m2_m4", nz1t["M4_quad_m2_m4"]["dn_135"], nz1t["M4_quad_m2_m4"]["chi2_dof1"], 1, nz1t["M4_quad_m2_m4"]["p_value"]),
     ]
+    p_thresh = mp.mpf("0.05")
+    well_fitting = [c for c in candidates if mp.mpf(c[4]) >= p_thresh]
+    rejected = [c for c in candidates if mp.mpf(c[4]) < p_thresh]
+    assert len(well_fitting) == 2
+    wf_vals = [flint.arb(c[1]) for c in well_fitting]
+    wf_min = min(wf_vals, key=float)
+    wf_max = max(wf_vals, key=float)
+    wf_spread = wf_max - wf_min
     model_spread = {
-        "min_efm": f"{min(spread_vals):.6f}",
-        "max_efm": f"{max(spread_vals):.6f}",
-        "full_spread_efm": f"{max(spread_vals) - min(spread_vals):.6f}",
-        "note": "Model-form sensitivity at m_pi = 135 MeV across 4 ansatze fitted to only 3 heavy-pion points (340-576 MeV).",
+        "four_ansatz_spread_withdrawn": True,
+        "withdrawn_reason": (
+            "The round-0/1 4-ansatz spread (0.003702 e fm, 4.1x Blum total error) is withdrawn "
+            "because fixed-LO M2 (chi^2 = 24.80 and 28.34 on 2 dof, p < 1e-5) and linear M3 "
+            "(chi^2 = 71.73 on 2 dof, p < 1e-15) fail to describe the Table III data."
+        ),
+        "goodness_of_fit_p_threshold": "0.05",
+        "well_fitting_ansatze": [
+            {"name": c[0], "dn_135_efm": c[1], "chi2": c[2], "dof": c[3], "p_value": c[4]}
+            for c in well_fitting
+        ],
+        "rejected_ansatze": [
+            {"name": c[0], "dn_135_efm": c[1], "chi2": c[2], "dof": c[3], "p_value": c[4]}
+            for c in rejected
+        ],
+        "well_fitting_min_efm": arb_str(wf_min, 10),
+        "well_fitting_max_efm": arb_str(wf_max, 10),
+        "well_fitting_spread_efm": arb_str(wf_spread, 10),
+        "well_fitting_spread_over_blum_tot_err": arb_str(wf_spread / blum_tot_err, 8),
+        "note": (
+            "Restricted strictly to ansatze describing Table III (p >= 0.05): M1 (Eq. 79 with chiral log) "
+            "vs M4 (analytic quadratic baseline without chiral log). M2 and M3 are excluded from the spread "
+            "and recorded purely as rejected fits."
+        ),
     }
 
     # Also test joint Richardson-extrapolated chiral fit (using d_Rich = (4*d1 - d2)/3 at rho12 = 0, 0.5, 0.8)

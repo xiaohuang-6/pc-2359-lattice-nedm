@@ -1,9 +1,16 @@
-"""Theorem 2: Exact non-Hermitian S-pseudo-Hermitian (PT-symmetric) background-field GEVP,
-exceptional-point proximity on RBC/UKQCD 24I, P-wave N-pi threshold energy, kappa^est
-non-convergence, odd-in-E_z cubic Richardson extrapolation of arXiv:2607.10606v1 Table III,
-and exact ABJ temporal-axial-current spectral identity.
+"""Theorem 2: Machine-checked verification and quantitative extension of arXiv:2607.10606v1's
+non-Hermitian S-pseudo-Hermitian background-field GEVP (Eq. (35) and App. C already give
+S = diag(1,-1) pseudo-Hermiticity, v_L = S v_R, the real-or-conjugate-pair spectrum,
+lambda_+- = +-sqrt(de^2/4 - al^2), gap attraction, and rank-1 projectors P_+-).
+Beyond arXiv:2607.10606v1, this script derives/computes: (i) the exact all-orders
+right-eigenvector overlap 2*al/de; (ii) the exact closed-form two-level Feynman-Hellmann
+parity-odd response (+35.06% predicted shift in |d_2|/|d_1|-1 at dm=0.5 GeV);
+(iii) quantitative 24I exceptional-point fractions, P-wave N-pi thresholds, and
+kappa^est bias; (iv) 2-point Richardson E_z -> 0 extrapolation of Table III across
+rho_12 in [0, 0.95] exposing the 24I-010 same-window sign reversal and fit-window
+confounding; and (v) exact SymPy check of the ABJ d_tau A_4 identity (Eq. (58)).
 
-Primary source: arXiv:2607.10606v1 Secs. II.C-E, III.A, IV.E, Table I & III, App. C-D.
+Primary source: arXiv:2607.10606v1 Secs. II.C-E, III.A, IV.E, Table I & III, Eq. (35), App. C-D.
 """
 
 from __future__ import annotations
@@ -42,7 +49,10 @@ def arb_str(x: flint.arb, digits: int = 22) -> str:
 
 
 def prove_t2() -> dict:
-    # 1. Exact 2x2 S-pseudo-Hermitian Hamiltonian H = -(de/2) sigma_3 + i alpha sigma_2
+    # 1. Machine-checked verification of 2x2 S-pseudo-Hermitian Hamiltonian already given in
+    #    arXiv:2607.10606v1 Eq. (35) & App. C (Eqs. C1-C4, C8-C11):
+    #    S = diag(1,-1) pseudo-Hermiticity, v_L = S v_R, real-or-conjugate-pair spectrum,
+    #    gap attraction, and rank-1 projectors P_pm. Added beyond Eq. (21)/(C10): exact all-orders overlap 2*al/de.
     de, al, g_th, q01, t = sp.symbols("de al g_th q01 t", positive=True, real=True)
     # Use H = -(de/2) * sigma_3 + al * [[0, 1], [-1, 0]] (matching 2607.10606 Eq. C1)
     H = sp.Matrix([[-de / 2, al], [-al, de / 2]])
@@ -260,6 +270,22 @@ def prove_t2() -> dict:
 
     return {
         "theorem": "T2_nonhermitian_gevp_and_richardson",
+        "attribution": {
+            "already_in_2607_10606": [
+                "S-pseudo-Hermiticity S H S^{-1} = H^dagger with S = diag(1,-1) (Eq. (35), App. C)",
+                "Left-right eigenvector relation v_L = S v_R for real eigenvalues and conjugate-pair mapping (Eq. (35))",
+                "Real-or-complex-conjugate-pair spectrum and 2-level eigenvalues lambda_pm = +-sqrt(de^2/4 - al^2) (Eq. (35), Eqs. (C1)-(C2))",
+                "Rank-1 non-Hermitian projectors P_pm and eigenvalue gap attraction (Eqs. (C4), (C11))",
+                "Perturbative bi-orthogonality and O(E_z) right-eigenvector overlap (Eqs. (21)-(22), (C8)-(C10))",
+            ],
+            "added_beyond_2607_10606": [
+                "Exact SymPy/Arb all-orders right-eigenvector overlap v_{R,0}^T v_{R,1} / ||v_{R,0}||^2 = 2 al / de",
+                "Exact closed-form 2-level Feynman-Hellmann parity-odd response d_n^eff/d_n(0) = (1 - 4 a_E^2/de^2)^{-1/2} = 1 + 2 a_E^2/de^2 + 6 a_E^4/de^4 + O(a_E^6) (+35.06% predicted |d_2|/|d_1|-1 at dm=0.5 GeV)",
+                "Quantitative RBC/UKQCD 24I exceptional-point fractions (dm=0.5 GeV, N*(1535), naive m_pi=0.340 GeV), P-wave N-pi thresholds, and |Delta kappa^est|=8.168",
+                "2-point Richardson E_z->0 extrapolation of verbatim Table III across rho_12 in [0, 0.95], exposing 24I-010 same-window opposite-sign shift (-7.24%) and 24I-005/24I-020 fit-window confounding",
+                "Symbolic SymPy proof of ABJ d_tau A_4 ground-state vanishing and boundary residual exp(-E_m t_f) - exp(-E_n t_f) (Eq. (58))",
+            ],
+        },
         "symbolic_checks": {
             "S_pseudo_hermitian_exact": True,
             "gap_attraction_sqrt_de2_minus_4a2": True,

@@ -1,4 +1,4 @@
-"""Adversarial tamper suite (32 tests), leak scan, forbidden-file check, C++17 parity check,
+"""Adversarial tamper suite (34 tests), leak scan, forbidden-file check, C++17 parity check,
 and Markdown math/header hygiene validator for PC-2359.
 """
 
@@ -154,7 +154,21 @@ def run_tamper_suite() -> list[dict]:
         return bad_sha == t5["hpc_pivot_audit"]["solve_cpp_sha256"]
     tests.append(must_reject("T32_benchmark_solve_cpp_sha256_mismatch", tamper_solve_sha))
 
-    assert len(tests) == 32
+    # Revision-2 review regression tampers (33-34)
+    attr_text = " ".join(t2["attribution"]["already_in_2607_10606"])
+    tests.append(must_reject(
+        "T33_t2_attribution_2607_missing",
+        lambda: not all(tok in attr_text for tok in ["Eq. (35)", "App. C", "diag(1,-1)", "v_L = S v_R", "conjugate"]),
+    ))
+    ms = t3["nz1_tot_model_spread_135"]
+    tests.append(must_reject(
+        "T34_t3_rejected_models_in_spread",
+        lambda: not ms["four_ansatz_spread_withdrawn"]
+        or any(a["name"].startswith(("M2", "M3")) for a in ms["well_fitting_ansatze"])
+        or any(float(a["p_value"]) < float(ms["goodness_of_fit_p_threshold"]) for a in ms["well_fitting_ansatze"]),
+    ))
+
+    assert len(tests) == 34
     return tests
 
 
@@ -249,7 +263,7 @@ def main() -> None:
         for iss in md_res["issues"]:
             print("MD_ISSUE:", iss, file=sys.stderr)
         sys.exit(1)
-    assert len(tampers) == 32 and all(t["rejected"] for t in tampers)
+    assert len(tampers) == 34 and all(t["rejected"] for t in tampers)
     print("TAMPER_AND_LEAK_VERIFY=PASS")
 
 

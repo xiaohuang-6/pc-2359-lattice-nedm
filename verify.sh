@@ -57,7 +57,7 @@ python3 -u -B src/prove_t4_topology.py --verify
 python3 -u -B src/prove_t5_pivot_audit.py --verify
 python3 -u -B src/audit_primary_sources.py --verify
 
-# 6. 32-test tamper suite, leak scan, forbidden-file check, C++17 parity, and Markdown math balance
+# 6. 34-test tamper suite, leak scan, forbidden-file check, C++17 parity, and Markdown math balance
 python3 -u -B src/tamper_and_leak_checks.py --verify
 
 # 7. Bytecode count after

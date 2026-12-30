@@ -1,4 +1,20 @@
 {
+  "attribution": {
+    "added_beyond_2607_10606": [
+      "Exact SymPy/Arb all-orders right-eigenvector overlap v_{R,0}^T v_{R,1} / ||v_{R,0}||^2 = 2 al / de",
+      "Exact closed-form 2-level Feynman-Hellmann parity-odd response d_n^eff/d_n(0) = (1 - 4 a_E^2/de^2)^{-1/2} = 1 + 2 a_E^2/de^2 + 6 a_E^4/de^4 + O(a_E^6) (+35.06% predicted |d_2|/|d_1|-1 at dm=0.5 GeV)",
+      "Quantitative RBC/UKQCD 24I exceptional-point fractions (dm=0.5 GeV, N*(1535), naive m_pi=0.340 GeV), P-wave N-pi thresholds, and |Delta kappa^est|=8.168",
+      "2-point Richardson E_z->0 extrapolation of verbatim Table III across rho_12 in [0, 0.95], exposing 24I-010 same-window opposite-sign shift (-7.24%) and 24I-005/24I-020 fit-window confounding",
+      "Symbolic SymPy proof of ABJ d_tau A_4 ground-state vanishing and boundary residual exp(-E_m t_f) - exp(-E_n t_f) (Eq. (58))"
+    ],
+    "already_in_2607_10606": [
+      "S-pseudo-Hermiticity S H S^{-1} = H^dagger with S = diag(1,-1) (Eq. (35), App. C)",
+      "Left-right eigenvector relation v_L = S v_R for real eigenvalues and conjugate-pair mapping (Eq. (35))",
+      "Real-or-complex-conjugate-pair spectrum and 2-level eigenvalues lambda_pm = +-sqrt(de^2/4 - al^2) (Eq. (35), Eqs. (C1)-(C2))",
+      "Rank-1 non-Hermitian projectors P_pm and eigenvalue gap attraction (Eqs. (C4), (C11))",
+      "Perturbative bi-orthogonality and O(E_z) right-eigenvector overlap (Eqs. (21)-(22), (C8)-(C10))"
+    ]
+  },
   "box_24I_arb_80dps": {
     "D01_fm_from_alphaE_1p2e_3": "0.45644108353341",
     "E0_gev2": "0.039100863487047",
